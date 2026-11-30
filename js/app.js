@@ -587,8 +587,9 @@ function carrousel(box) {
   zone.innerHTML = '';
   const piste = el('div', { class: 'car-piste' });
   photos.forEach((p, i) => {
-    piste.appendChild(el('figure', { class: 'car-diapo' },
-      '<img src="' + p.src + '" alt="' + p.legende.replace(/"/g, '&quot;') + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" referrerpolicy="no-referrer">' +
+    piste.appendChild(el('figure', { class: 'car-diapo' + (p.entiere ? ' entiere' : '') },
+      (p.entiere ? '<img class="fond" src="' + p.src + '" alt="" aria-hidden="true">' : '') +
+      '<img src="' + p.src + '" alt="' + p.legende.replace(/"/g, '&quot;') + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" referrerpolicy="no-referrer"' + (p.position ? ' style="object-position:' + p.position + '"' : '') + '>' +
       '<figcaption><span>' + p.legende + '</span>' + (p.credit ? '<small>Photo : ' + p.credit + '</small>' : '') + '</figcaption>'));
   });
   const prec = el('button', { type: 'button', class: 'car-btn car-prec', 'aria-label': 'Photo précédente' }, '‹');

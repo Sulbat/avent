@@ -343,6 +343,9 @@ dialog#modal[open] { animation: apparait .3s ease; }
 .car-piste::-webkit-scrollbar { display: none; }
 .car-diapo { position: relative; flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 4 / 3; }
 .car-diapo img { width: 100%; height: 100%; object-fit: cover; }
+.car-diapo { overflow: hidden; }
+.car-diapo.entiere img:not(.fond) { position: relative; object-fit: contain; }
+.car-diapo .fond { position: absolute; inset: 0; filter: blur(22px) brightness(.6); transform: scale(1.2); }
 .car-diapo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 30px; display: flex; flex-direction: column; gap: 2px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.75)); font-family: 'Nunito Sans', system-ui, sans-serif; }
 .car-diapo figcaption span { font-size: 17px; font-weight: 700; }
 .car-diapo figcaption small { font-size: 10px; opacity: .75; }
