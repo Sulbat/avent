@@ -352,8 +352,15 @@ dialog#modal[open] { animation: apparait .3s ease; }
 .car-points button { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
 .car-points button::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); transition: all .2s; }
 .car-points button.actif::after { background: #fff; width: 18px; border-radius: 4px; }
-.mot-final { font-size: 18px; line-height: 1.6; text-align: center; animation: apparait .6s 1.5s both; }
-.mot-final p { margin: 0 0 8px; }
+.mot-final { text-align: center; padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: apparait .8s ease both; }
+.mot-final p { margin: 0; }
+.mf-titre { font-family: var(--titre-font); font-size: clamp(28px, 7vw, 38px); line-height: 1.15; color: var(--accent); }
+.mf-texte { font-size: 17px; line-height: 1.6; color: var(--texte2); }
+.mf-signe { margin-top: 4px !important; padding-top: 14px; border-top: 1px solid var(--case-bord, #B9A67E); font-size: 20px; font-weight: 700; color: var(--texte); }
+.theme-dossier .mf-signe { font-family: var(--titre-font); font-weight: 400; border-top: 2px dashed #B9A67E; }
+.mot-final ~ .billet { animation-delay: .5s; animation-fill-mode: both; }
+.mot-final ~ .hotel-carte { animation-delay: 1.3s; }
+.mot-final ~ .carrousel { animation-delay: 1.7s; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
