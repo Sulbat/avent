@@ -31,7 +31,11 @@ const C = window.CONTENU;
 /* ---------- Mode aperçu (pour toi) ---------- */
 const APERCU = params.get('apercu') === C.config.codeApercu;
 const CLE = APERCU ? 'mystere-anais-apercu' : 'mystere-anais';
-if (APERCU && params.has('reset')) { try { localStorage.removeItem(CLE); } catch (e) {} }
+if (APERCU && params.has('reset')) {
+  try { localStorage.removeItem('mystere-anais-apercu'); localStorage.removeItem('mystere-anais'); } catch (e) {}
+  params.delete('reset');
+  history.replaceState(null, '', location.pathname + '?' + params.toString());
+}
 
 function jourActuel() {
   if (APERCU) {
@@ -561,18 +565,49 @@ const JEUX = {
     const montrer = () => {
       box.querySelector('.cadeau-btn')?.remove();
       box.appendChild(el('div', { class: 'revelation' }, r.html));
+      carrousel(box);
       resoudre(true);
       box.querySelector('.bravo')?.remove();
       confettis(260);
       setTimeout(() => confettis(200), 1200);
     };
-    if (deja) { box.appendChild(el('div', { class: 'revelation' }, r.html)); return; }
+    if (deja) { box.appendChild(el('div', { class: 'revelation' }, r.html)); carrousel(box); return; }
     const b = el('button', { type: 'button', class: 'cadeau-btn' },
       '<svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg><span>' + r.bouton + '</span>');
     b.addEventListener('click', montrer);
     box.appendChild(b);
   }
 };
+
+/* ---------- Carrousel photo (écran final) ---------- */
+function carrousel(box) {
+  const zone = box.querySelector('[data-carrousel]');
+  const photos = (C.revelation.photos || []);
+  if (!zone || !photos.length) { zone?.remove(); return; }
+  zone.innerHTML = '';
+  const piste = el('div', { class: 'car-piste' });
+  photos.forEach((p, i) => {
+    piste.appendChild(el('figure', { class: 'car-diapo' },
+      '<img src="' + p.src + '" alt="' + p.legende.replace(/"/g, '&quot;') + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" referrerpolicy="no-referrer">' +
+      '<figcaption><span>' + p.legende + '</span>' + (p.credit ? '<small>Photo : ' + p.credit + '</small>' : '') + '</figcaption>'));
+  });
+  const prec = el('button', { type: 'button', class: 'car-btn car-prec', 'aria-label': 'Photo précédente' }, '‹');
+  const suiv = el('button', { type: 'button', class: 'car-btn car-suiv', 'aria-label': 'Photo suivante' }, '›');
+  const points = el('div', { class: 'car-points' });
+  photos.forEach((_, i) => points.appendChild(el('button', { type: 'button', 'aria-label': 'Photo ' + (i + 1), onclick: () => { stop(); aller(i); } })));
+  zone.append(piste, prec, suiv, points);
+  let idx = 0, timer;
+  const aller = (i) => { idx = (i + photos.length) % photos.length; piste.scrollTo({ left: idx * piste.clientWidth, behavior: 'smooth' }); };
+  const maj = () => { idx = Math.round(piste.scrollLeft / piste.clientWidth); [...points.children].forEach((b, i) => b.classList.toggle('actif', i === idx)); };
+  const stop = () => clearInterval(timer);
+  piste.addEventListener('scroll', maj, { passive: true });
+  piste.addEventListener('pointerdown', stop);
+  prec.addEventListener('click', () => { stop(); aller(idx - 1); });
+  suiv.addEventListener('click', () => { stop(); aller(idx + 1); });
+  maj();
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => aller(idx + 1), 4500);
+  nettoyages.push(stop);
+}
 
 /* ---------- Sons ---------- */
 let audioCtx;

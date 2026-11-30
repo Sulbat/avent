@@ -337,6 +337,21 @@ dialog#modal[open] { animation: apparait .3s ease; }
 .theme-dossier .hotel-carte { border-radius: 0; }
 .hotel-carte small { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .hotel-carte strong { font-family: var(--titre-font); font-weight: 400; font-size: 26px; line-height: 1.2; }
+.carrousel { position: relative; border-radius: 16px; overflow: hidden; background: #000; animation: apparait .6s 1.2s both; }
+.theme-dossier .carrousel { border-radius: 0; border: 8px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.car-piste { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.car-piste::-webkit-scrollbar { display: none; }
+.car-diapo { position: relative; flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 4 / 3; }
+.car-diapo img { width: 100%; height: 100%; object-fit: cover; }
+.car-diapo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 30px; display: flex; flex-direction: column; gap: 2px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.75)); font-family: 'Nunito Sans', system-ui, sans-serif; }
+.car-diapo figcaption span { font-size: 17px; font-weight: 700; }
+.car-diapo figcaption small { font-size: 10px; opacity: .75; }
+.car-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+.car-prec { left: 8px; } .car-suiv { right: 8px; }
+.car-points { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 4px; }
+.car-points button { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.car-points button::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); transition: all .2s; }
+.car-points button.actif::after { background: #fff; width: 18px; border-radius: 4px; }
 .mot-final { font-size: 18px; line-height: 1.6; text-align: center; animation: apparait .6s 1.5s both; }
 .mot-final p { margin: 0 0 8px; }
 
