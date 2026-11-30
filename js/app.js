@@ -361,6 +361,12 @@ const JEUX = {
     j.options ? widgetQcm(j, box, resoudre) : widgetReponse(j, box, resoudre);
   },
 
+  code(j, box, resoudre, deja) {
+    box.appendChild(el('div', { class: 'code-secret', role: 'img', 'aria-label': 'Message codé' }, j.code));
+    if (j.aide) box.appendChild(el('p', { class: 'm-texte', style: 'text-align:center;font-size:14px' }, j.aide));
+    if (!deja) widgetReponse(j, box, resoudre);
+  },
+
   carte(j, box, resoudre, deja) {
     box.appendChild(el('div', { class: 'carte' }, C.images[j.image]));
     if (j.infos) box.appendChild(el('ul', { class: 'puces' }, j.infos.map((i) => '<li>' + i + '</li>').join('')));
@@ -374,7 +380,7 @@ const JEUX = {
   },
 
   flou(j, box, resoudre, deja) {
-    let niveau = deja ? 0 : 22;
+    let niveau = deja ? 0 : (j.flou || 22);
     const cadre = imageIllus(j, niveau);
     const img = cadre.querySelector('img');
     box.appendChild(cadre);
@@ -414,7 +420,7 @@ const JEUX = {
 
   taquin(j, box, resoudre, deja) {
     if (deja) { box.appendChild(imageIllus(j)); return; }
-    const N = 3, VIDE = N * N - 1;
+    const N = j.taille || 3, VIDE = N * N - 1;
     const url = svgUrl(C.images[j.image]);
     let t = [...Array(N * N).keys()];
     const voisins = (p) => {
@@ -425,7 +431,7 @@ const JEUX = {
     };
     do {
       let vide = t.indexOf(VIDE), prec = -1;
-      for (let k = 0; k < 150; k++) {
+      for (let k = 0; k < 60 * N; k++) {
         const opts = voisins(vide).filter((x) => x !== prec);
         const p = hasard(opts);
         [t[vide], t[p]] = [t[p], t[vide]];
@@ -433,7 +439,7 @@ const JEUX = {
       }
     } while (t.every((v, i) => v === i));
     const zone = el('div', { class: 'zone-jeu', style: 'display:flex;flex-direction:column;gap:12px' });
-    const plateau = el('div', { class: 'taquin', role: 'group', 'aria-label': 'Puzzle glissant' });
+    const plateau = el('div', { class: 'taquin', role: 'group', 'aria-label': 'Puzzle glissant', style: 'grid-template-columns:repeat(' + N + ',1fr)' });
     const coups = el('p', { class: 'msg', style: 'text-align:center' }, 'Touche une pièce voisine de la case vide pour la déplacer.');
     let nb = 0;
     function dessiner() {
@@ -443,7 +449,8 @@ const JEUX = {
         if (v === VIDE) b.className = 'vide';
         else {
           b.style.backgroundImage = 'url("' + url + '")';
-          b.style.backgroundPosition = ((v % N) * 50) + '% ' + (Math.floor(v / N) * 50) + '%';
+          b.style.backgroundSize = (N * 100) + '% ' + (N * 100) + '%';
+          b.style.backgroundPosition = ((v % N) * 100 / (N - 1)) + '% ' + (Math.floor(v / N) * 100 / (N - 1)) + '%';
         }
         b.addEventListener('click', () => bouger(p));
         plateau.appendChild(b);
