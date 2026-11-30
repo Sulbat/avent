@@ -267,7 +267,7 @@ function ouvrirModal(n) {
   const box = $('#modalContenu');
   box.innerHTML = '';
   box.appendChild(el('p', { class: 'm-kicker' }, th().item(n) + ' · ' + j.categorie));
-  box.appendChild(el('h2', { class: 'm-titre' }, j.titre));
+  if (j.titre) box.appendChild(el('h2', { class: 'm-titre' }, j.titre));
   if (j.texte) box.appendChild(el('p', { class: 'm-texte' }, j.texte));
   const deja = !!S.resolues[n];
   const resoudre = (revele) => {
