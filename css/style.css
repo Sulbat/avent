@@ -345,26 +345,36 @@ dialog#modal[open] { animation: apparait .3s ease; }
   .theme-feerique .grille { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .bureau { padding: 12px 12px 100px; }
-  .theme-dossier .bureau { padding: 0 0 100px; }
-  .theme-dossier .page { border-radius: 0; padding: 20px 16px 28px; box-shadow: none; }
-  .haut { justify-content: center; }
-  .entete { margin-bottom: 22px; }
-  .sous { font-size: 15px; }
-  .theme-dossier .tampon { font-size: 14px; top: -2px; padding: 2px 8px; border-width: 2px; }
-  .theme-feerique .grille, .theme-dossier .grille { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .theme-dossier .grille { gap: 20px 10px; }
-  .theme-feerique .case { height: 80px; border-radius: 40px 40px 10px 10px; gap: 4px; }
-  .theme-feerique .case .num { font-size: 24px; }
+  .bureau { padding: 20px 20px 120px; }
+  .theme-dossier .bureau { padding: 0 0 120px; }
+  .theme-dossier .page { border-radius: 0; padding: 28px 20px 40px; box-shadow: none; }
+  .haut { justify-content: center; margin-bottom: 20px; }
+  .entete { gap: 14px; margin: 12px 0 36px; }
+  .theme-dossier .entete { padding-bottom: 28px; }
+  .sous { font-size: 15px; line-height: 1.65; }
+  .agent { flex-direction: column; gap: 6px; }
+  .compte { margin-top: 8px; }
+  .theme-dossier .tampon { position: static; order: -1; align-self: flex-start; font-size: 14px; padding: 2px 8px; border-width: 2px; transform: rotate(-4deg); margin-bottom: 4px; }
+  .case .etiquette { white-space: nowrap; letter-spacing: .03em; }
+  .layout { gap: 40px; }
+  .theme-feerique .progression { gap: 14px; }
+  .theme-feerique .grille, .theme-dossier .grille { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .theme-dossier .grille { gap: 28px 14px; }
+  .theme-feerique .case { height: 90px; border-radius: 45px 45px 12px 12px; gap: 6px; }
+  .theme-feerique .case .num { font-size: 26px; }
   .theme-feerique .case .etiquette { font-size: 9px; }
-  .theme-dossier .case { height: 70px; padding: 8px; }
+  .theme-dossier .case { height: 80px; padding: 10px; }
+  .panneau { padding: 24px 20px; gap: 16px; }
+  .carnet-liste { gap: 16px; }
+  .theme-feerique .entree { padding: 16px; }
+  .entree { gap: 6px; }
   .theme-dossier .case .num { font-size: 22px; }
   .theme-dossier .case .etiquette { font-size: 9px; }
   .theme-dossier .case .onglet { width: 30px; height: 8px; top: -8px; }
   .progression .btn-principal, .progression .note { display: none; }
   .barre-mobile {
     display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
     background: var(--bg); border-top: 1px solid var(--case-bord, #B9A67E);
   }
   .theme-dossier .barre-mobile { background: var(--papier); border-top: 2px solid var(--texte); }
@@ -372,7 +382,10 @@ dialog#modal[open] { animation: apparait .3s ease; }
   .theme-feerique .barre-mobile .btn-principal { background: var(--accent); color: var(--accent-texte); }
   .btn-carnet { width: 52px; height: 52px; flex: none; display: grid; place-items: center; color: var(--glace); border: 1px solid var(--case-bord, #2B2620); border-radius: 99px; }
   .theme-dossier .btn-carnet { border: 2px solid var(--texte); border-radius: 0; color: var(--texte); }
-  .modal-in { padding: 24px 16px 20px; }
+  .modal-in { padding: 32px 20px 28px; }
+  #modalContenu { gap: 20px; }
+  .m-texte { line-height: 1.7; }
+  .lettre { padding: 28px 22px; }
   .m-titre { font-size: 25px; }
   .trajet b { font-size: 32px; }
   #toast { bottom: 92px; }
